@@ -46,7 +46,9 @@ export async function enableXenaxioPush(accountId: string, fetcher: typeof fetch
   const res = await fetcher(`${base}/mobile/push`, {
     method: 'POST',
     headers: { ...headers, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ transport, token: device }),
+    // This is the Xenaxio app (step 151 C): a XenRooms company signed in here still gets
+    // its notifications here, as the person's chat app setting decides (step 98).
+    body: JSON.stringify({ transport, token: device, app: 'workspace' }),
   });
   if (!res.ok) throw new XenaxioPushError('refused');
 }

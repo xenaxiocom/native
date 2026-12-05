@@ -31,7 +31,7 @@ describe('Xenaxio push', () => {
     await enableXenaxioPush('a', fetcher);
     expect(calls[1]?.url).toBe('https://acme.xenaxio.com/api/mobile/push');
     expect(calls[1]?.init?.headers).toMatchObject({ Authorization: 'Bearer device-token' });
-    expect(JSON.parse(String(calls[1]?.init?.body))).toEqual({ transport: 'fcm', token: 'fcm-token-0123456789' });
+    expect(JSON.parse(String(calls[1]?.init?.body))).toEqual({ transport: 'fcm', token: 'fcm-token-0123456789', app: 'workspace' });
   });
 
   it('says so when the platform has no push for this kind of phone', async () => {

@@ -1,3 +1,5 @@
+import type { NavigatorScreenParams } from '@react-navigation/native';
+import type { RoomsStackParams } from '@xenaxio/rooms-native';
 import type { Attachment, EmailAddress } from '../api/types';
 import type { MessagePriority } from '../lib/message-priority';
 
@@ -115,6 +117,8 @@ export type RootStackParamList = {
 
 export type MainTabsParamList = {
   Mail: undefined;
+  /** xenaxio (step 151 C): Rooms of the open Xenaxio account (the XenRooms package's stack). */
+  Rooms: NavigatorScreenParams<RoomsStackParams> | undefined;
   Calendar: undefined;
   Contacts: undefined;
   Files: undefined;
