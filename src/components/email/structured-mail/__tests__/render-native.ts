@@ -291,18 +291,31 @@ export function renderHook<T>(hook: () => T): HookResult<T> {
   }
 
   run();
+  const unmount = () => {
+    mounted = false;
+    live.delete(unmount);
+    for (const slot of slots) {
+      slot?.cleanup?.();
+      slot?.unsubscribe?.();
+    }
+  };
+  live.add(unmount);
   return {
     get current() { return result; },
     rerender: () => run(),
-    unmount: () => {
-      mounted = false;
-      for (const slot of slots) {
-        slot?.cleanup?.();
-        slot?.unsubscribe?.();
-      }
-    },
+    unmount,
     renders: () => count,
   };
+}
+
+// Hooks still mounted. A test that never unmounts its hook would otherwise keep it
+// subscribed to the stores, so the next store reset renders it again, with whatever
+// clock is real by then.
+const live = new Set<() => void>();
+
+/** Unmount every hook still mounted: call in afterEach, before the stores are reset. */
+export function unmountAll(): void {
+  for (const unmount of [...live]) unmount();
 }
 
 /** Wait until `check` passes (it throws until then), flushing promises and timers in between. */
