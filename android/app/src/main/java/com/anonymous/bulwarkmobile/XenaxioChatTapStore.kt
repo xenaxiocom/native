@@ -19,8 +19,8 @@ object XenaxioChatTapStore {
     }
 
     // The activity is exported: accept only what the platform writes. A Matrix room id
-    // ("!opaque:server") and a platform user id (a UUID).
-    private val ROOM_PATTERN = Regex("^![A-Za-z0-9._=-]{1,255}:[A-Za-z0-9.-]{1,255}(:[0-9]{1,5})?$")
+    // ("!opaque:server", or "!opaque" from room version 12 on) and a platform user id (a UUID).
+    private val ROOM_PATTERN = Regex("^![A-Za-z0-9._=+/-]{1,255}(:[A-Za-z0-9.-]{1,255}(:[0-9]{1,5})?)?$")
     private val ACCOUNT_PATTERN = Regex("^[0-9a-fA-F-]{36}$")
 
     fun captureFromIntent(intent: Intent?): ChatTap? {
@@ -30,9 +30,10 @@ object XenaxioChatTapStore {
         val account = extras.getString("account")?.takeIf { ACCOUNT_PATTERN.matches(it) }
         val tap = ChatTap(roomId, account)
         pending = tap
-        extras.remove("kind")
-        extras.remove("roomId")
-        extras.remove("account")
+        // intent.extras is a copy: clear on the intent so a later lifecycle event doesn't replay it.
+        intent.removeExtra("kind")
+        intent.removeExtra("roomId")
+        intent.removeExtra("account")
         return tap
     }
 
