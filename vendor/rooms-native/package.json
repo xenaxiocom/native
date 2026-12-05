@@ -1,0 +1,31 @@
+{
+  "name": "@xenaxio/rooms-native",
+  "version": "0.2.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "description": "Xenaxio Rooms screens for React Native: used by the XenRooms app and as the Rooms tab of the Xenaxio app.",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "files": [
+    "src",
+    "locales"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "peerDependencies": {
+    "react": "19.1.x",
+    "react-native": "0.81.x",
+    "expo-clipboard": "~8.0.8",
+    "@react-navigation/native": "^7.5.1",
+    "@react-navigation/native-stack": "^7.21.0"
+  },
+  "devDependencies": {
+    "@react-navigation/native": "^7.5.2",
+    "@react-navigation/native-stack": "^7.21.1",
+    "@types/react": "~19.1.0",
+    "expo-clipboard": "~8.0.8",
+    "react": "19.1.0",
+    "react-native": "0.81.5"
+  }
+}

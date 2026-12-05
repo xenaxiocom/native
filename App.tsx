@@ -8,7 +8,7 @@ import {
 } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator, type NativeStackScreenProps } from '@react-navigation/native-stack';
-import { Mail, Calendar, BookUser, HardDrive, Settings } from './src/components/icons';
+import { Mail, Calendar, BookUser, HardDrive, Settings, MessageSquare } from './src/components/icons';
 
 import { createStateBaseline, startLiveUpdates, type LiveUpdatesHandle } from './src/api/push-stream';
 import { jmapClient } from './src/api/jmap-client';
@@ -54,6 +54,11 @@ import SettingsScreen from './src/screens/SettingsScreen';
 // Screens that aren't on the way to the inbox load on first visit
 // (getComponent below), so their modules stay out of the startup work.
 import { useAccountStore } from './src/stores/account-store';
+import { createTranslator, pickLocale } from '@xenaxio/rooms-native';
+import { badgeLabel, type ChatTap } from './src/xenaxio/rooms/core';
+import { useRoomsBadge } from './src/xenaxio/rooms/badge';
+import { accountOfPlatformUser, useRoomsStore } from './src/xenaxio/rooms/store';
+import { addChatTapListener, getInitialChatTap } from './src/xenaxio/rooms/tap';
 import { useAuthStore } from './src/stores/auth-store';
 import { useCalendarStore } from './src/stores/calendar-store';
 import { useContactsStore } from './src/stores/contacts-store';
@@ -154,6 +159,19 @@ async function openCalendarReminder(target: CalendarReminderTarget): Promise<voi
   }
 }
 
+// xenaxio (step 151 C): a tapped Rooms notification opens its company's account, the Rooms
+// tab and the room (the tab appears once that account's chat is known to be on).
+async function openChatTap(tap: ChatTap): Promise<void> {
+  const accountId = tap.account ? await accountOfPlatformUser(tap.account) : useAuthStore.getState().activeAccountId;
+  if (!accountId || !(await enterLinkAccount(navigationRef, accountId, switchToAccount))) return;
+  for (let attempt = 0; attempt < 50; attempt++) {
+    if (navigationRef.isReady() && useRoomsStore.getState().company?.accountId === accountId) break;
+    await new Promise((resolve) => setTimeout(resolve, 100));
+  }
+  if (!navigationRef.isReady() || useRoomsStore.getState().company?.accountId !== accountId) return;
+  navigationRef.navigate('MainTabs', { screen: 'Rooms', params: { screen: 'Room', params: { roomId: tap.roomId }, initial: false } } as never);
+}
+
 // Deep links (bulwarkmobile://, webmail https permalinks, mailto:) and
 // Android share-sheet payloads all end up here once the navigator is ready.
 async function openDeepLink(link: DeepLink): Promise<void> {
@@ -230,6 +248,16 @@ function MainTabsNavigator({ navigation }: NativeStackScreenProps<RootStackParam
     (state) => state.mailboxes.find((mailbox) => mailbox.role === 'inbox')?.unreadEmails ?? 0,
   );
   const logout = useAuthStore((state) => state.logout);
+  // xenaxio (step 151 C): Rooms of the open Xenaxio account's company, when its chat is on.
+  const activeAccountId = useAuthStore((state) => state.activeAccountId);
+  const roomsOn = useRoomsStore((state) => !!state.company);
+  const roomsCount = useRoomsBadge();
+  // The web client's name for the section, from the Rooms package's texts.
+  const appLocale = useLocaleStore((state) => state.locale);
+  const roomsLabel = React.useMemo(() => createTranslator(pickLocale([appLocale]))('chat.nav'), [appLocale]);
+  React.useEffect(() => {
+    void useRoomsStore.getState().refresh(activeAccountId);
+  }, [activeAccountId]);
   const hasCalendar = useHasCalendar();
   const hasContacts = useHasContacts();
   const hasFiles = useHasFiles();
@@ -336,6 +364,35 @@ function MainTabsNavigator({ navigation }: NativeStackScreenProps<RootStackParam
       >
         {() => <MailTab navigation={navigation} />}
       </Tab.Screen>
+      <Tab.Screen
+        name="Rooms"
+        getComponent={() => require('./src/xenaxio/rooms/RoomsTab').default}
+        options={{
+          title: roomsLabel,
+          tabBarButtonTestID: 'tab-rooms',
+          ...iconOnlyTabName(roomsCount > 0 ? `${badgeLabel(roomsCount)}, ${roomsLabel}` : roomsLabel),
+          tabBarIcon: ({ color, size }) => <MessageSquare size={size} color={color} />,
+          tabBarBadge: badgeLabel(roomsCount),
+          tabBarBadgeStyle: {
+            backgroundColor: c.error,
+            color: c.primaryForeground,
+            fontSize: 10,
+            fontWeight: '700',
+            minWidth: 16,
+            height: 16,
+            lineHeight: 16,
+            borderRadius: 8,
+            top: -2,
+            right: -6,
+          },
+          ...(roomsOn ? null : hiddenTab),
+        }}
+        listeners={{
+          tabPress: (e) => {
+            if (!roomsOn) e.preventDefault();
+          },
+        }}
+      />
       <Tab.Screen
         name="Calendar"
         getComponent={() => require('./src/screens/CalendarScreen').default}
@@ -563,6 +620,20 @@ export default function App() {
       void navigateToNotificationTap(payload);
     });
 
+    return () => {
+      cancelled = true;
+      unsubscribe();
+    };
+  }, [isAuthenticated]);
+
+  // xenaxio (step 151 C): taps on the platform's Rooms notifications.
+  React.useEffect(() => {
+    if (!isAuthenticated) return;
+    let cancelled = false;
+    void getInitialChatTap().then((tap) => {
+      if (!cancelled && tap) void openChatTap(tap);
+    });
+    const unsubscribe = addChatTapListener((tap) => void openChatTap(tap));
     return () => {
       cancelled = true;
       unsubscribe();

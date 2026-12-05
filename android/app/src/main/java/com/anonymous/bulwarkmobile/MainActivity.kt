@@ -23,6 +23,7 @@ class MainActivity : ReactActivity() {
     ShareIntentStore.rewriteSendToAsView(intent)
     super.onCreate(null)
     NotificationTapStore.captureFromIntent(intent)
+    XenaxioChatTapStore.captureFromIntent(intent)
     ShareIntentStore.captureFromIntent(intent, contentResolver)
   }
 
@@ -42,6 +43,9 @@ class MainActivity : ReactActivity() {
     setIntent(intent)
     ShareIntentStore.captureFromIntent(intent, contentResolver)?.let { share ->
       BulwarkFcmModule.emit("app:share", share.toMap())
+    }
+    XenaxioChatTapStore.captureFromIntent(intent)?.let { tap ->
+      BulwarkFcmModule.emit("xenaxio:chatTap", tap.toMap())
     }
     val payload = NotificationTapStore.captureFromIntent(intent) ?: return
     BulwarkFcmModule.emit("fcm:notificationTap", payload.toMap())

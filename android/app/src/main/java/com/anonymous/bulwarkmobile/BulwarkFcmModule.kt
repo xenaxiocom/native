@@ -155,6 +155,12 @@ class BulwarkFcmModule(reactContext: ReactApplicationContext)
         promise.resolve(payload?.toMap())
     }
 
+    // xenaxio (step 151 C): a Rooms notification that launched the app.
+    @ReactMethod
+    fun getInitialChatTap(promise: Promise) {
+        promise.resolve(XenaxioChatTapStore.consume()?.toMap())
+    }
+
     @ReactMethod
     fun getInitialShare(promise: Promise) {
         val payload = ShareIntentStore.consume()

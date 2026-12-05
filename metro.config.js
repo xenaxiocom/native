@@ -49,9 +49,13 @@ config.transformer.getTransformOptions = async () => ({
 // gets it: adding the "browser" condition globally would change what every
 // other package resolves to.
 const OPENPGP_BROWSER_BUILD = path.join(path.dirname(require.resolve('openpgp')), '..', 'openpgp.min.mjs');
+// xenaxio (step 151 C): the Rooms screens, copied from XenRooms into vendor/
+// (scripts/sync-rooms.mjs); their own imports resolve from this app's node_modules.
+const ROOMS_NATIVE = path.join(__dirname, 'vendor/rooms-native/src/index.ts');
 const baseResolveRequest = config.resolver.resolveRequest;
 config.resolver.resolveRequest = (context, moduleName, platform) => {
   if (moduleName === 'openpgp') return { type: 'sourceFile', filePath: OPENPGP_BROWSER_BUILD };
+  if (moduleName === '@xenaxio/rooms-native') return { type: 'sourceFile', filePath: ROOMS_NATIVE };
   return baseResolveRequest
     ? baseResolveRequest(context, moduleName, platform)
     : context.resolveRequest(context, moduleName, platform);
