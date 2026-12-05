@@ -24,7 +24,8 @@ object XenaxioChatTapStore {
     private val ACCOUNT_PATTERN = Regex("^[0-9a-fA-F-]{36}$")
 
     fun captureFromIntent(intent: Intent?): ChatTap? {
-        val extras = intent?.extras ?: return null
+        if (intent == null) return null
+        val extras = intent.extras ?: return null
         if (extras.getString("kind") != "xenaxio-chat") return null
         val roomId = extras.getString("roomId")?.takeIf { ROOM_PATTERN.matches(it) } ?: return null
         val account = extras.getString("account")?.takeIf { ACCOUNT_PATTERN.matches(it) }
