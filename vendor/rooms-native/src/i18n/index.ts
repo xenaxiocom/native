@@ -1,22 +1,25 @@
-// Rooms in German and English. The texts are the web client's
+// Rooms in German, English, Russian and Ukrainian. The texts are the web client's
 // (lib/xenaxio/messages-*.json, sections common, chat and rooms; copied by
 // scripts/sync-messages.mjs), so the phone says what the browser says. The
 // host app adds its own keys on top.
 import de from '../../locales/de.json';
 import en from '../../locales/en.json';
+import ru from '../../locales/ru.json';
+import uk from '../../locales/uk.json';
 import { format, type MessageParams } from './format';
 
-export type RoomsLocale = 'de' | 'en';
+export type RoomsLocale = 'de' | 'en' | 'ru' | 'uk';
 export type Messages = { [key: string]: string | Messages };
 
-export const ROOMS_MESSAGES: Record<RoomsLocale, Messages> = { de: de as Messages, en: en as Messages };
+export const ROOMS_MESSAGES: Record<RoomsLocale, Messages> = { de: de as Messages, en: en as Messages, ru: ru as Messages, uk: uk as Messages };
 
-/** German for German devices, English otherwise (as the web client). */
+const LOCALES: readonly RoomsLocale[] = ['de', 'en', 'ru', 'uk'];
+
+/** The first of the tags in a language Rooms has, English otherwise (as the web client). */
 export function pickLocale(tags: readonly (string | null | undefined)[]): RoomsLocale {
   for (const tag of tags) {
     const lang = tag?.toLowerCase().split(/[-_]/)[0];
-    if (lang === 'de') return 'de';
-    if (lang === 'en') return 'en';
+    if (lang && (LOCALES as readonly string[]).includes(lang)) return lang as RoomsLocale;
   }
   return 'en';
 }

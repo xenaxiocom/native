@@ -70,10 +70,10 @@
     "demo_tagline": "Попробуйте полнофункциональный почтовый клиент. Аккаунт не нужен.",
     "demo_no_signup": "Регистрация не требуется - исследуйте свободно с примерными данными",
     "mobile_handoff": {
-      "title": "Open the Bulwark mobile app?",
-      "description": "This sign-in page was opened by an app on this device. Your sign-in for {username} will be handed to the app that registered the Bulwark link. Continue only if you started this from the Bulwark mobile app.",
-      "confirm": "Hand over to the app",
-      "cancel": "Stay in the webmail"
+      "title": "Открыть мобильное приложение Bulwark?",
+      "description": "Эту страницу входа открыло приложение на этом устройстве. Вход для {username} будет передан приложению, которое зарегистрировало ссылку Bulwark. Продолжайте, только если вы начали вход из мобильного приложения Bulwark.",
+      "confirm": "Передать приложению",
+      "cancel": "Остаться в веб-почте"
     },
     "oauth_completing": "Завершение входа...",
     "oauth_error": {
@@ -225,9 +225,9 @@
     "unified_all_unread": "Все непрочитанные",
     "unified_all_starred": "Все помеченные",
     "unified_all_mail": "Вся почта",
-    "remove_account": "Remove account",
+    "remove_account": "Удалить аккаунт",
     "remove_account_title": "Удалить учётную запись?",
-    "remove_account_confirm": "Remove {account} from this device? You can add it back later.",
+    "remove_account_confirm": "Удалить {account} с этого устройства? Позже его можно добавить снова.",
     "labels": "Ярлыки",
     "create_label": "Создать ярлык",
     "mv_tasks": "Задачи",
@@ -525,7 +525,7 @@
     "forward": "Переслать",
     "delete": "Удалить",
     "archive": "Архивировать",
-    "archive_mailbox_not_found": "Archive mailbox not found - cannot archive email",
+    "archive_mailbox_not_found": "Папка архива не найдена - не удалось архивировать письмо",
     "star": "Пометить",
     "unstar": "Снять пометку",
     "mark_unread": "Отметить непрочитанным",
@@ -1026,8 +1026,8 @@
     "send": "Отправить",
     "cancel": "Отмена",
     "attach": "Прикрепить",
-    "attach_photos": "Photos & Videos",
-    "attach_files": "Files",
+    "attach_photos": "Фото и видео",
+    "attach_files": "Файлы",
     "attach_from_files": "Прикрепить из Файлов",
     "files_picker": {
       "attach": "{count, plural, =0 {Прикрепить} one {Прикрепить # файл} few {Прикрепить # файла} many {Прикрепить # файлов} other {Прикрепить # файла}}",
@@ -1725,8 +1725,8 @@
         "label": "Общий почтовый ящик",
         "description": "Показывать объединённые папки (Входящие, Отправленные и др.) для активного аккаунта и его общих папок. Раздел появляется, только когда есть что объединять: включено объединение всех аккаунтов и подключено больше одного аккаунта, ниже включён групповой ящик или включены «Вся почта», «Непрочитанные» или «Помеченные». Эти три — отдельные параметры, которые появляются, только когда их включит администратор.",
         "cross_account": {
-          "label": "Across all accounts",
-          "description": "Merge the unified mailbox across every connected account instead of staying within the active account."
+          "label": "По всем аккаунтам",
+          "description": "Объединять общий почтовый ящик по всем подключённым аккаунтам, а не только в пределах активного аккаунта."
         },
         "include_group": {
           "label": "Включать групповые ящики",
@@ -1736,8 +1736,8 @@
       "all_mail": {
         "folders_label": "Folders in All Mail",
         "folders_description": "Choose which folders are merged into the All Mail view.",
-        "account_hint": "Applies to {account}.",
-        "no_folders": "No folders available."
+        "account_hint": "Действует для {account}.",
+        "no_folders": "Нет доступных папок."
       },
       "colorful_sidebar_icons": {
         "label": "Цветные значки боковой панели",
@@ -1745,7 +1745,7 @@
       },
       "tint_list_rows": {
         "label": "Tint List Rows by Tag Color",
-        "description": "Shade each message row with its first tag color. Disable to keep rows plain; tag dots and chips still show the color."
+        "description": "Подкрашивать каждую строку письма цветом его первого тега. Выключите, чтобы строки были обычными; точки и метки тегов всё равно показывают цвет."
       },
       "show_folder_total_count": {
         "label": "Показывать общее количество сообщений",
@@ -1866,16 +1866,16 @@
         "relax": "Релакс"
       },
       "push_all": {
-          "title": "All accounts",
-          "description": "Turn push on or off for several accounts at once. One browser subscription serves them all.",
-          "select_all": "Select every connected account",
-          "state_on": "notifications on",
-          "state_off": "notifications off",
-          "enable_selected": "Enable for selected",
-          "disable_selected": "Disable for selected",
-          "result_enabled": "Notifications enabled for {count} accounts.",
-          "result_partial": "Enabled for {enabled} accounts; {failed} could not be enabled.",
-          "result_disabled": "Notifications disabled for {count} accounts."
+          "title": "Все аккаунты",
+          "description": "Включайте и выключайте push сразу для нескольких аккаунтов. Одна подписка браузера обслуживает их все.",
+          "select_all": "Выбрать все подключённые аккаунты",
+          "state_on": "уведомления включены",
+          "state_off": "уведомления выключены",
+          "enable_selected": "Включить для выбранных",
+          "disable_selected": "Выключить для выбранных",
+          "result_enabled": "Уведомления включены для аккаунтов: {count}.",
+          "result_partial": "Включено для аккаунтов: {enabled}; не удалось включить: {failed}.",
+          "result_disabled": "Уведомления выключены для аккаунтов: {count}."
         },
       "sound_selection": {
         "title": "Звук",
@@ -1890,8 +1890,8 @@
         "enabled_desc": "Показывать уведомления при получении новых писем",
         "sound": "Звук новой почты",
         "sound_desc": "Воспроизводить звуковой сигнал при получении новых писем",
-        "inbox_only": "Inbox only",
-        "inbox_only_desc": "Only notify for mail that lands in the Inbox; skip mail a filter files into another folder"
+        "inbox_only": "Только «Входящие»",
+        "inbox_only_desc": "Уведомлять только о письмах, попавших во «Входящие»; пропускать письма, которые фильтр переместил в другую папку"
       },
       "calendar": {
         "title": "Уведомления календаря",
@@ -1918,7 +1918,7 @@
         "status_busy": "Выполняется…",
         "status_inactive": "Не включено на этом устройстве",
         "status_unsupported": "Этот браузер не поддерживает Web Push",
-        "status_lite": "Web Push is not available in Bulwark Lite; it needs the Bulwark server.",
+        "status_lite": "Web Push недоступен в Bulwark Lite; для него нужен сервер Bulwark.",
         "status_demo": "Фоновые уведомления недоступны в демоверсии.",
         "title": "Уведомления, когда {appName} закрыт",
         "devices_title": "Зарегистрированные устройства",
@@ -1967,12 +1967,12 @@
         "preview_older": "Старее:"
       },
       "date_locale": {
-        "label": "Date format region",
-        "description": "How numeric dates are ordered (day, month, year)",
-        "auto": "Automatic",
+        "label": "Регион формата даты",
+        "description": "Порядок частей даты в числовом виде (день, месяц, год)",
+        "auto": "Автоматически",
         "iso": "ISO 8601",
-        "dmy": "Day/Month/Year",
-        "mdy": "Month/Day/Year"
+        "dmy": "День/Месяц/Год",
+        "mdy": "Месяц/День/Год"
       },
       "time_format": {
         "label": "Формат времени",
@@ -1987,10 +1987,10 @@
         "monday": "Понедельник"
       },
       "time_zone": {
-        "label": "Time zone",
-        "description": "Show email and calendar times in this time zone instead of the one reported by your browser",
-        "auto": "Automatic ({zone})",
-        "preview_now": "Now:"
+        "label": "Часовой пояс",
+        "description": "Показывать время писем и событий календаря в этом часовом поясе, а не в том, который сообщает браузер",
+        "auto": "Автоматически ({zone})",
+        "preview_now": "Сейчас:"
       }
     },
     "email_behavior": {
@@ -2226,7 +2226,7 @@
         "keywords_label": "Ключевые слова-триггеры",
         "keywords_description": "Слова или фразы, при обнаружении которых в сообщении появляется напоминание",
         "add_placeholder": "Добавить ключевое слово...",
-        "add": "Add",
+        "add": "Добавить",
         "remove": "Удалить"
       },
       "empty_subject_warning": {
@@ -2339,42 +2339,42 @@
         "add": "Добавить учётную запись"
       },
       "backup": {
-        "title": "Account list backup",
-        "description": "Keep the list of accounts in this browser on the server, encrypted with a password only you know, and bring it back on another device. Mailbox passwords are not saved: you sign in to each restored account yourself.",
-        "description_passwords": "Keep the list of accounts in this browser on the server, encrypted with a password only you know, and bring it back on another device. You can include the mailbox passwords, so the restored accounts sign in by themselves.",
-        "status_none": "No list is saved for {account}.",
-        "status_saved": "A list is saved for {account}.",
-        "save": "Save list",
-        "restore": "Restore list",
-        "delete": "Delete saved list",
-        "cancel": "Cancel",
-        "delete_confirm": "Delete the saved account list from the server?",
+        "title": "Резервная копия списка аккаунтов",
+        "description": "Храните список аккаунтов из этого браузера на сервере, зашифрованным паролем, который знаете только вы, и восстанавливайте его на другом устройстве. Пароли почтовых ящиков не сохраняются: в каждый восстановленный аккаунт вы входите сами.",
+        "description_passwords": "Храните список аккаунтов из этого браузера на сервере, зашифрованным паролем, который знаете только вы, и восстанавливайте его на другом устройстве. Можно включить пароли почтовых ящиков, чтобы восстановленные аккаунты входили сами.",
+        "status_none": "Для {account} список не сохранён.",
+        "status_saved": "Для {account} сохранён список.",
+        "save": "Сохранить список",
+        "restore": "Восстановить список",
+        "delete": "Удалить сохранённый список",
+        "cancel": "Отмена",
+        "delete_confirm": "Удалить сохранённый список аккаунтов с сервера?",
         "delete_message": "Другие устройства больше не смогут восстановить из него учётные записи.",
-        "password": "Backup password",
-        "password_hint": "At least 10 characters. It cannot be recovered: if you forget it, save the list again with a new one.",
-        "restore_hint": "The password chosen when the list was saved.",
-        "confirm": "Confirm password",
-        "include_passwords": "Include mailbox passwords",
-        "include_passwords_hint": "Accounts signed in here with a password will sign in by themselves after a restore. Anyone who knows the backup password gets into every mailbox in the list.",
-        "saved": "List saved ({count, plural, one {# account} other {# accounts}}).",
-        "restored": "Accounts added: {added}. Accounts already here and updated: {updated}. Open each new account from the account list to sign in.",
-        "restored_signed_in": "Accounts added: {added}. Accounts already here and updated: {updated}.",
-        "skipped": "{count, plural, one {# account was} other {# accounts were}} not added: the account limit is reached.",
-        "saved_passwords": "Passwords included for {count, plural, one {# account} other {# accounts}}.",
-        "signed_in": "Signed in to {count, plural, one {# account} other {# accounts}} with the saved password.",
-        "sign_in_failed": "{count, plural, one {# saved password was} other {# saved passwords were}} refused: sign in to those accounts from the account list.",
-        "deleted": "Saved list deleted.",
-        "prompt_title": "Restore your other accounts?",
-        "prompt_description": "A list of accounts is saved for {account}. Enter its backup password to add them to this browser, or do it later from Settings.",
-        "prompt_not_now": "Not now",
-        "prompt_done": "Done",
+        "password": "Пароль резервной копии",
+        "password_hint": "Не меньше 10 символов. Восстановить его нельзя: если вы его забудете, сохраните список заново с новым паролем.",
+        "restore_hint": "Пароль, выбранный при сохранении списка.",
+        "confirm": "Подтвердите пароль",
+        "include_passwords": "Включить пароли почтовых ящиков",
+        "include_passwords_hint": "Аккаунты, в которые здесь вошли с паролем, после восстановления войдут сами. Любой, кто знает пароль резервной копии, получит доступ ко всем почтовым ящикам из списка.",
+        "saved": "Список сохранён ({count, plural, one {# аккаунт} few {# аккаунта} many {# аккаунтов} other {# аккаунта}}).",
+        "restored": "Добавлено аккаунтов: {added}. Уже были здесь и обновлены: {updated}. Чтобы войти, откройте каждый новый аккаунт из списка аккаунтов.",
+        "restored_signed_in": "Добавлено аккаунтов: {added}. Уже были здесь и обновлены: {updated}.",
+        "skipped": "{count, plural, one {# аккаунт не добавлен} few {# аккаунта не добавлены} many {# аккаунтов не добавлено} other {# аккаунта не добавлено}}: достигнут лимит аккаунтов.",
+        "saved_passwords": "Пароли сохранены для {count, plural, one {# аккаунта} few {# аккаунтов} many {# аккаунтов} other {# аккаунта}}.",
+        "signed_in": "Выполнен вход в {count, plural, one {# аккаунт} few {# аккаунта} many {# аккаунтов} other {# аккаунта}} с сохранённым паролем.",
+        "sign_in_failed": "{count, plural, one {# сохранённый пароль отклонён} few {# сохранённых пароля отклонены} many {# сохранённых паролей отклонены} other {# сохранённого пароля отклонено}}: войдите в эти аккаунты из списка аккаунтов.",
+        "deleted": "Сохранённый список удалён.",
+        "prompt_title": "Восстановить ваши другие аккаунты?",
+        "prompt_description": "Для {account} сохранён список аккаунтов. Введите его пароль резервной копии, чтобы добавить их в этот браузер, или сделайте это позже в настройках.",
+        "prompt_not_now": "Не сейчас",
+        "prompt_done": "Готово",
         "errors": {
-          "mismatch": "The passwords do not match.",
-          "password_length": "Use at least 10 characters.",
-          "unlock_failed": "Wrong password, or the list was saved for another account.",
-          "owner_signin_required": "Sign in to this account again, then retry.",
-          "https_required": "This needs a secure (HTTPS) connection.",
-          "storage_failed": "The server could not read or store the list. Try again later."
+          "mismatch": "Пароли не совпадают.",
+          "password_length": "Используйте не меньше 10 символов.",
+          "unlock_failed": "Неверный пароль, или список был сохранён для другого аккаунта.",
+          "owner_signin_required": "Войдите в этот аккаунт снова, затем повторите.",
+          "https_required": "Для этого нужно защищённое соединение (HTTPS).",
+          "storage_failed": "Сервер не смог прочитать или сохранить список. Попробуйте позже."
         }
       },
       "shared_accounts": {
@@ -2704,8 +2704,8 @@
       "role_trash": "Корзина",
       "role_junk": "Спам",
       "role_archive": "Архив",
-      "role_scheduled": "Scheduled",
-      "role_snoozed": "Snoozed",
+      "role_scheduled": "Запланированные",
+      "role_snoozed": "Отложенные",
       "role_none": "Нет",
       "create_folder": "Создать папку",
       "create_subfolder": "Создать подпапку",
@@ -2800,9 +2800,9 @@
         "button": "Показать сочетания"
       },
       "refresh_cache": {
-        "label": "Refresh cached data",
+        "label": "Обновить кэшированные данные",
         "description": "Заново загрузить контакты, календари и папки с сервера. Вы останетесь в системе.",
-        "button": "Refresh",
+        "button": "Обновить",
         "confirm_title": "Обновить кэшированные данные?"
       },
       "reset_settings": {
@@ -2827,7 +2827,7 @@
         "source_code": "Исходный код"
       },
       "spam_siege": {
-        "title": "Spam Siege",
+        "title": "Спам-осада",
         "intro": "Нажимайте на спам и фишинг, пока они не попали во входящие. Настоящие письма пропускайте. Потеряете все три щита — входящие падут.",
         "kinds": {
           "spam": "Спам",
@@ -4477,18 +4477,18 @@
       "calendar_uri": "URL календаря",
       "scheduling_uri": "URL планирования",
       "freebusy_uri": "URL доступности",
-      "section_contact": "Contact details",
-      "section_work": "Work",
-      "section_personal": "Personal",
-      "email_default_label": "Email",
-      "phone_default_label": "Phone",
-      "address_default_label": "Address",
-      "online_service_default_label": "Online",
-      "organization_label": "Organization",
-      "title_label": "Title",
-      "role_label": "Role",
-      "language_label": "Language",
-      "related_default_label": "Related",
+      "section_contact": "Контактные данные",
+      "section_work": "Работа",
+      "section_personal": "Личное",
+      "email_default_label": "Эл. почта",
+      "phone_default_label": "Телефон",
+      "address_default_label": "Адрес",
+      "online_service_default_label": "Онлайн",
+      "organization_label": "Организация",
+      "title_label": "Должность",
+      "role_label": "Роль",
+      "language_label": "Язык",
+      "related_default_label": "Связанный контакт",
       "more_actions": "Другие действия",
       "age_years": "{count, plural, one {# год} few {# года} many {# лет} other {# лет}}",
       "years_since": "{count, plural, one {# год назад} few {# года назад} many {# лет назад} other {# лет назад}}"
@@ -4496,13 +4496,13 @@
     "activity": {
       "recent_emails": "Recent Emails",
       "upcoming_events": "Upcoming Events",
-      "no_emails": "No recent emails",
-      "no_events": "No upcoming events",
-      "no_subject": "(No subject)",
-      "no_title": "(No title)",
+      "no_emails": "Нет недавних писем",
+      "no_events": "Нет предстоящих событий",
+      "no_subject": "(Без темы)",
+      "no_title": "(Без названия)",
       "load_failed": "Failed to load",
-      "unknown_sender": "Unknown sender",
-      "all_day": "All day"
+      "unknown_sender": "Неизвестный отправитель",
+      "all_day": "Весь день"
     },
     "form": {
       "create_title": "Новый контакт",
@@ -4641,7 +4641,7 @@
       "send_email_to": "To",
       "send_email_cc": "Cc",
       "send_email_bcc": "Bcc",
-      "no_member_emails": "This group has no members with an email address."
+      "no_member_emails": "В этой группе нет участников с адресом эл. почты."
     },
     "import": {
       "title": "Импорт контактов",
@@ -5301,18 +5301,18 @@
       "oct": "окт.",
       "nov": "нояб.",
       "dec": "дек.",
-      "far": "Farvardin",
-      "ord": "Ordibehesht",
-      "kho": "Khordad",
-      "tir": "Tir",
-      "mor": "Mordad",
-      "sha": "Shahrivar",
-      "meh": "Mehr",
-      "aba": "Aban",
-      "aza": "Azar",
-      "dey": "Dey",
-      "bah": "Bahman",
-      "esf": "Esfand"
+      "far": "Фарвардин",
+      "ord": "Ордибехешт",
+      "kho": "Хордад",
+      "tir": "Тир",
+      "mor": "Мордад",
+      "sha": "Шахривар",
+      "meh": "Мехр",
+      "aba": "Абан",
+      "aza": "Азар",
+      "dey": "Дей",
+      "bah": "Бахман",
+      "esf": "Эсфанд"
     },
     "nav_open_menu": "Открыть меню",
     "nav_hide_sidebar": "Скрыть боковую панель",
@@ -5616,10 +5616,10 @@
     "duplicate": "Дублировать",
     "duplicate_success": "Дублирование выполнено успешно",
     "duplicate_error": "Не удалось дублировать",
-    "share": "Share",
-    "shared": "Shared",
-    "shared_with_me": "Shared with me",
-    "shared_by": "Shared by {name}",
+    "share": "Поделиться",
+    "shared": "Общий доступ",
+    "shared_with_me": "Доступные мне",
+    "shared_by": "Поделился(ась) {name}",
     "shared_files_from": "Файлы от {name}",
     "create_file_success": "Файл создан",
     "create_file_error": "Не удалось создать файл",
@@ -7048,7 +7048,7 @@
     "account_error": "Не удалось выполнить поиск в {account}",
     "recent_searches": "Недавние запросы",
     "recurring": "Повторяющееся",
-    "no_subject": "(no subject)",
+    "no_subject": "(без темы)",
     "empty_hint": "Ищите почту, контакты, события и файлы во всех аккаунтах. Попробуйте from:, subject:, has:attachment, after:2026-01-01.",
     "flat_by_date": "Списком по дате",
     "grouped": "По группам",

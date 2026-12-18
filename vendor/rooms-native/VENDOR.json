@@ -1,8 +1,8 @@
 {
   "source": "https://github.com/xenaxiocom/xenrooms-mobile",
   "path": "packages/rooms-native",
-  "ref": "966357c37ca35031e5ad50a495baebbb0d51f685",
-  "commit": "966357c37ca35031e5ad50a495baebbb0d51f685",
+  "ref": "427edc0c907fb5ac07b7c589327bfe05208ad2d6",
+  "commit": "427edc0c907fb5ac07b7c589327bfe05208ad2d6",
   "version": "0.2.0",
-  "hash": "227f14f088ff8f9f7db475e26cf3ca56eb674019bb0c894433399055e65cd2af"
+  "hash": "9731ef34fac38f659587cf2c93c035e2839fccad9da98a66cb4d357039f7c470"
 }

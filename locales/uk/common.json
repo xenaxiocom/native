@@ -70,10 +70,10 @@
     "demo_tagline": "Спробуйте повнофункціональний поштовий клієнт. Обліковий запис не потрібен.",
     "demo_no_signup": "Реєстрація не потрібна - вільно досліджуйте з зразками даних",
     "mobile_handoff": {
-      "title": "Open the Bulwark mobile app?",
-      "description": "This sign-in page was opened by an app on this device. Your sign-in for {username} will be handed to the app that registered the Bulwark link. Continue only if you started this from the Bulwark mobile app.",
-      "confirm": "Hand over to the app",
-      "cancel": "Stay in the webmail"
+      "title": "Відкрити мобільний застосунок Bulwark?",
+      "description": "Цю сторінку входу відкрив застосунок на цьому пристрої. Вхід для {username} буде передано застосунку, який зареєстрував посилання Bulwark. Продовжуйте, лише якщо ви почали вхід із мобільного застосунку Bulwark.",
+      "confirm": "Передати застосунку",
+      "cancel": "Залишитися у веб-пошті"
     },
     "oauth_completing": "Завершення входу...",
     "oauth_error": {
@@ -225,9 +225,9 @@
     "unified_all_unread": "Усі непрочитані",
     "unified_all_starred": "Усі позначені",
     "unified_all_mail": "Уся пошта",
-    "remove_account": "Remove account",
+    "remove_account": "Видалити обліковий запис",
     "remove_account_title": "Вилучити обліковий запис?",
-    "remove_account_confirm": "Remove {account} from this device? You can add it back later.",
+    "remove_account_confirm": "Видалити {account} з цього пристрою? Пізніше його можна додати знову.",
     "labels": "Мітки",
     "create_label": "Створити мітку",
     "mv_tasks": "Завдання",
@@ -525,7 +525,7 @@
     "forward": "Переслати",
     "delete": "Видалити",
     "archive": "Архів",
-    "archive_mailbox_not_found": "Archive mailbox not found - cannot archive email",
+    "archive_mailbox_not_found": "Теку архіву не знайдено - не вдалося архівувати лист",
     "star": "зірка",
     "unstar": "Зняти зірочку",
     "mark_unread": "Позначити як непрочитане",
@@ -1020,14 +1020,14 @@
     "from": "Від",
     "to": "до",
     "cc": "Cc",
-    "bcc": "Bcc",
+    "bcc": "Прихована копія",
     "subject": "Тема",
     "body_placeholder": "Напишіть своє повідомлення…",
     "send": "Надіслати",
     "cancel": "Скасувати",
     "attach": "Прикріпити",
-    "attach_photos": "Photos & Videos",
-    "attach_files": "Files",
+    "attach_photos": "Фото й відео",
+    "attach_files": "Файли",
     "attach_from_files": "Прикріпити з Файлів",
     "files_picker": {
       "attach": "{count, plural, =0 {Прикріпити} one {Прикріпити # файл} few {Прикріпити # файли} many {Прикріпити # файлів} other {Прикріпити # файлу}}",
@@ -1725,8 +1725,8 @@
         "label": "Спільна поштова скринька",
         "description": "Показувати об'єднані папки (Вхідні, Надіслані тощо) для активного облікового запису та його спільних папок. Розділ з'являється, лише коли є що об'єднувати: увімкнено об'єднання всіх облікових записів і підключено більше одного запису, нижче включено групову скриньку або увімкнено «Уся пошта», «Непрочитані» чи «Позначені». Ці три — окремі параметри, які з'являються лише після того, як їх увімкне адміністратор.",
         "cross_account": {
-          "label": "Across all accounts",
-          "description": "Merge the unified mailbox across every connected account instead of staying within the active account."
+          "label": "У всіх облікових записах",
+          "description": "Об’єднувати спільну поштову скриньку з усіх підключених облікових записів, а не лише в межах активного."
         },
         "include_group": {
           "label": "Включати групові скриньки",
@@ -1736,8 +1736,8 @@
       "all_mail": {
         "folders_label": "Folders in All Mail",
         "folders_description": "Choose which folders are merged into the All Mail view.",
-        "account_hint": "Applies to {account}.",
-        "no_folders": "No folders available."
+        "account_hint": "Діє для {account}.",
+        "no_folders": "Немає доступних тек."
       },
       "colorful_sidebar_icons": {
         "label": "Кольорові значки бічної панелі",
@@ -1745,7 +1745,7 @@
       },
       "tint_list_rows": {
         "label": "Tint List Rows by Tag Color",
-        "description": "Shade each message row with its first tag color. Disable to keep rows plain; tag dots and chips still show the color."
+        "description": "Підфарбовувати кожен рядок листа кольором його першого тегу. Вимкніть, щоб рядки були звичайними; крапки й мітки тегів однаково показують колір."
       },
       "show_folder_total_count": {
         "label": "Показувати загальну кількість повідомлень",
@@ -1866,16 +1866,16 @@
         "relax": "Розслабтеся"
       },
       "push_all": {
-          "title": "All accounts",
-          "description": "Turn push on or off for several accounts at once. One browser subscription serves them all.",
-          "select_all": "Select every connected account",
-          "state_on": "notifications on",
-          "state_off": "notifications off",
-          "enable_selected": "Enable for selected",
-          "disable_selected": "Disable for selected",
-          "result_enabled": "Notifications enabled for {count} accounts.",
-          "result_partial": "Enabled for {enabled} accounts; {failed} could not be enabled.",
-          "result_disabled": "Notifications disabled for {count} accounts."
+          "title": "Усі облікові записи",
+          "description": "Вмикайте й вимикайте push одразу для кількох облікових записів. Одна підписка браузера обслуговує їх усі.",
+          "select_all": "Вибрати всі підключені облікові записи",
+          "state_on": "сповіщення увімкнено",
+          "state_off": "сповіщення вимкнено",
+          "enable_selected": "Увімкнути для вибраних",
+          "disable_selected": "Вимкнути для вибраних",
+          "result_enabled": "Сповіщення увімкнено для облікових записів: {count}.",
+          "result_partial": "Увімкнено для облікових записів: {enabled}; не вдалося ввімкнути: {failed}.",
+          "result_disabled": "Сповіщення вимкнено для облікових записів: {count}."
         },
       "sound_selection": {
         "title": "Звук",
@@ -1890,8 +1890,8 @@
         "enabled_desc": "Показувати сповіщення про надходження нових електронних листів",
         "sound": "Звук нової пошти",
         "sound_desc": "Відтворення звукового сповіщення про надходження нових електронних листів",
-        "inbox_only": "Inbox only",
-        "inbox_only_desc": "Only notify for mail that lands in the Inbox; skip mail a filter files into another folder"
+        "inbox_only": "Лише «Вхідні»",
+        "inbox_only_desc": "Сповіщати лише про листи, що потрапили до «Вхідних»; пропускати листи, які фільтр перемістив до іншої теки"
       },
       "calendar": {
         "title": "Сповіщення календаря",
@@ -1918,7 +1918,7 @@
         "status_busy": "Виконується…",
         "status_inactive": "Не ввімкнено на цьому пристрої",
         "status_unsupported": "Цей браузер не підтримує Web Push",
-        "status_lite": "Web Push is not available in Bulwark Lite; it needs the Bulwark server.",
+        "status_lite": "Web Push недоступний у Bulwark Lite; для нього потрібен сервер Bulwark.",
         "status_demo": "Фонові сповіщення недоступні в демоверсії.",
         "title": "Сповіщення, коли {appName} закрито",
         "devices_title": "Зареєстровані пристрої",
@@ -1954,7 +1954,7 @@
         "label": "Мова",
         "description": "Виберіть бажану мову",
         "english": "англійська",
-        "french": "Français"
+        "french": "французька"
       },
       "date_format": {
         "label": "Формат дати",
@@ -1967,12 +1967,12 @@
         "preview_older": "Старіше:"
       },
       "date_locale": {
-        "label": "Date format region",
-        "description": "How numeric dates are ordered (day, month, year)",
-        "auto": "Automatic",
+        "label": "Регіон формату дати",
+        "description": "Порядок частин дати в числовому вигляді (день, місяць, рік)",
+        "auto": "Автоматично",
         "iso": "ISO 8601",
-        "dmy": "Day/Month/Year",
-        "mdy": "Month/Day/Year"
+        "dmy": "День/Місяць/Рік",
+        "mdy": "Місяць/День/Рік"
       },
       "time_format": {
         "label": "Формат часу",
@@ -1987,10 +1987,10 @@
         "monday": "понеділок"
       },
       "time_zone": {
-        "label": "Time zone",
-        "description": "Show email and calendar times in this time zone instead of the one reported by your browser",
-        "auto": "Automatic ({zone})",
-        "preview_now": "Now:"
+        "label": "Часовий пояс",
+        "description": "Показувати час листів і подій календаря в цьому часовому поясі, а не в тому, який повідомляє браузер",
+        "auto": "Автоматично ({zone})",
+        "preview_now": "Зараз:"
       }
     },
     "email_behavior": {
@@ -2339,42 +2339,42 @@
         "add": "Додати обліковий запис"
       },
       "backup": {
-        "title": "Account list backup",
-        "description": "Keep the list of accounts in this browser on the server, encrypted with a password only you know, and bring it back on another device. Mailbox passwords are not saved: you sign in to each restored account yourself.",
-        "description_passwords": "Keep the list of accounts in this browser on the server, encrypted with a password only you know, and bring it back on another device. You can include the mailbox passwords, so the restored accounts sign in by themselves.",
-        "status_none": "No list is saved for {account}.",
-        "status_saved": "A list is saved for {account}.",
-        "save": "Save list",
-        "restore": "Restore list",
-        "delete": "Delete saved list",
-        "cancel": "Cancel",
-        "delete_confirm": "Delete the saved account list from the server?",
+        "title": "Резервна копія списку облікових записів",
+        "description": "Зберігайте список облікових записів із цього браузера на сервері, зашифрований паролем, який знаєте лише ви, і відновлюйте його на іншому пристрої. Паролі поштових скриньок не зберігаються: до кожного відновленого облікового запису ви входите самі.",
+        "description_passwords": "Зберігайте список облікових записів із цього браузера на сервері, зашифрований паролем, який знаєте лише ви, і відновлюйте його на іншому пристрої. Можна додати паролі поштових скриньок, щоб відновлені облікові записи входили самі.",
+        "status_none": "Для {account} список не збережено.",
+        "status_saved": "Для {account} збережено список.",
+        "save": "Зберегти список",
+        "restore": "Відновити список",
+        "delete": "Видалити збережений список",
+        "cancel": "Скасувати",
+        "delete_confirm": "Видалити збережений список облікових записів із сервера?",
         "delete_message": "Інші пристрої більше не зможуть відновити з нього облікові записи.",
-        "password": "Backup password",
-        "password_hint": "At least 10 characters. It cannot be recovered: if you forget it, save the list again with a new one.",
-        "restore_hint": "The password chosen when the list was saved.",
-        "confirm": "Confirm password",
-        "include_passwords": "Include mailbox passwords",
-        "include_passwords_hint": "Accounts signed in here with a password will sign in by themselves after a restore. Anyone who knows the backup password gets into every mailbox in the list.",
-        "saved": "List saved ({count, plural, one {# account} other {# accounts}}).",
-        "restored": "Accounts added: {added}. Accounts already here and updated: {updated}. Open each new account from the account list to sign in.",
-        "restored_signed_in": "Accounts added: {added}. Accounts already here and updated: {updated}.",
-        "skipped": "{count, plural, one {# account was} other {# accounts were}} not added: the account limit is reached.",
-        "saved_passwords": "Passwords included for {count, plural, one {# account} other {# accounts}}.",
-        "signed_in": "Signed in to {count, plural, one {# account} other {# accounts}} with the saved password.",
-        "sign_in_failed": "{count, plural, one {# saved password was} other {# saved passwords were}} refused: sign in to those accounts from the account list.",
-        "deleted": "Saved list deleted.",
-        "prompt_title": "Restore your other accounts?",
-        "prompt_description": "A list of accounts is saved for {account}. Enter its backup password to add them to this browser, or do it later from Settings.",
-        "prompt_not_now": "Not now",
-        "prompt_done": "Done",
+        "password": "Пароль резервної копії",
+        "password_hint": "Щонайменше 10 символів. Відновити його не можна: якщо ви його забудете, збережіть список знову з новим паролем.",
+        "restore_hint": "Пароль, вибраний під час збереження списку.",
+        "confirm": "Підтвердьте пароль",
+        "include_passwords": "Додати паролі поштових скриньок",
+        "include_passwords_hint": "Облікові записи, до яких тут увійшли з паролем, після відновлення ввійдуть самі. Будь-хто, хто знає пароль резервної копії, отримає доступ до всіх поштових скриньок зі списку.",
+        "saved": "Список збережено ({count, plural, one {# обліковий запис} few {# облікові записи} many {# облікових записів} other {# облікового запису}}).",
+        "restored": "Додано облікових записів: {added}. Уже були тут і оновлені: {updated}. Щоб увійти, відкрийте кожен новий обліковий запис зі списку облікових записів.",
+        "restored_signed_in": "Додано облікових записів: {added}. Уже були тут і оновлені: {updated}.",
+        "skipped": "{count, plural, one {# обліковий запис не додано} few {# облікові записи не додано} many {# облікових записів не додано} other {# облікового запису не додано}}: досягнуто ліміту облікових записів.",
+        "saved_passwords": "Паролі збережено для {count, plural, one {# облікового запису} few {# облікових записів} many {# облікових записів} other {# облікового запису}}.",
+        "signed_in": "Виконано вхід до {count, plural, one {# облікового запису} few {# облікових записів} many {# облікових записів} other {# облікового запису}} зі збереженим паролем.",
+        "sign_in_failed": "{count, plural, one {# збережений пароль відхилено} few {# збережені паролі відхилено} many {# збережених паролів відхилено} other {# збереженого пароля відхилено}}: увійдіть до цих облікових записів зі списку облікових записів.",
+        "deleted": "Збережений список видалено.",
+        "prompt_title": "Відновити ваші інші облікові записи?",
+        "prompt_description": "Для {account} збережено список облікових записів. Введіть його пароль резервної копії, щоб додати їх до цього браузера, або зробіть це пізніше в налаштуваннях.",
+        "prompt_not_now": "Не зараз",
+        "prompt_done": "Готово",
         "errors": {
-          "mismatch": "The passwords do not match.",
-          "password_length": "Use at least 10 characters.",
-          "unlock_failed": "Wrong password, or the list was saved for another account.",
-          "owner_signin_required": "Sign in to this account again, then retry.",
-          "https_required": "This needs a secure (HTTPS) connection.",
-          "storage_failed": "The server could not read or store the list. Try again later."
+          "mismatch": "Паролі не збігаються.",
+          "password_length": "Використайте щонайменше 10 символів.",
+          "unlock_failed": "Неправильний пароль, або список було збережено для іншого облікового запису.",
+          "owner_signin_required": "Увійдіть до цього облікового запису знову, потім повторіть.",
+          "https_required": "Для цього потрібне захищене з’єднання (HTTPS).",
+          "storage_failed": "Сервер не зміг прочитати або зберегти список. Спробуйте пізніше."
         }
       },
       "shared_accounts": {
@@ -2704,8 +2704,8 @@
       "role_trash": "сміття",
       "role_junk": "Спам/сміття",
       "role_archive": "Архів",
-      "role_scheduled": "Scheduled",
-      "role_snoozed": "Snoozed",
+      "role_scheduled": "Заплановані",
+      "role_snoozed": "Відкладені",
       "role_none": "Жодного",
       "create_folder": "Створити папку",
       "create_subfolder": "Створити вкладену папку",
@@ -2800,9 +2800,9 @@
         "button": "Перегляд ярликів"
       },
       "refresh_cache": {
-        "label": "Refresh cached data",
+        "label": "Оновити кешовані дані",
         "description": "Знову завантажити контакти, календарі й теки з сервера. Ви залишаєтеся в системі.",
-        "button": "Refresh",
+        "button": "Оновити",
         "confirm_title": "Оновити кешовані дані?"
       },
       "reset_settings": {
@@ -2827,7 +2827,7 @@
         "source_code": "Вихідний код"
       },
       "spam_siege": {
-        "title": "Spam Siege",
+        "title": "Спам-облога",
         "intro": "Натискайте на спам і фішинг, доки вони не потрапили у вхідні. Справжні листи пропускайте. Втратите всі три щити — вхідні впадуть.",
         "kinds": {
           "spam": "Спам",
@@ -4477,18 +4477,18 @@
       "calendar_uri": "URL-адреса календаря",
       "scheduling_uri": "URL-адреса планування",
       "freebusy_uri": "Вільний/зайнятий URL",
-      "section_contact": "Contact details",
-      "section_work": "Work",
-      "section_personal": "Personal",
-      "email_default_label": "Email",
-      "phone_default_label": "Phone",
-      "address_default_label": "Address",
-      "online_service_default_label": "Online",
-      "organization_label": "Organization",
-      "title_label": "Title",
-      "role_label": "Role",
-      "language_label": "Language",
-      "related_default_label": "Related",
+      "section_contact": "Контактні дані",
+      "section_work": "Робота",
+      "section_personal": "Особисте",
+      "email_default_label": "Ел. пошта",
+      "phone_default_label": "Телефон",
+      "address_default_label": "Адреса",
+      "online_service_default_label": "Онлайн",
+      "organization_label": "Організація",
+      "title_label": "Посада",
+      "role_label": "Роль",
+      "language_label": "Мова",
+      "related_default_label": "Пов’язаний контакт",
       "more_actions": "Більше дій",
       "age_years": "{count, plural, one {# рік} few {# роки} many {# років} other {# років}}",
       "years_since": "{count, plural, one {# рік тому} few {# роки тому} many {# років тому} other {# років тому}}"
@@ -4496,13 +4496,13 @@
     "activity": {
       "recent_emails": "Recent Emails",
       "upcoming_events": "Upcoming Events",
-      "no_emails": "No recent emails",
-      "no_events": "No upcoming events",
-      "no_subject": "(No subject)",
-      "no_title": "(No title)",
+      "no_emails": "Немає нещодавніх листів",
+      "no_events": "Немає майбутніх подій",
+      "no_subject": "(Без теми)",
+      "no_title": "(Без назви)",
       "load_failed": "Failed to load",
-      "unknown_sender": "Unknown sender",
-      "all_day": "All day"
+      "unknown_sender": "Невідомий відправник",
+      "all_day": "Увесь день"
     },
     "form": {
       "create_title": "Новий контакт",
@@ -4641,7 +4641,7 @@
       "send_email_to": "To",
       "send_email_cc": "Cc",
       "send_email_bcc": "Bcc",
-      "no_member_emails": "This group has no members with an email address."
+      "no_member_emails": "У цій групі немає учасників з адресою електронної пошти."
     },
     "import": {
       "title": "Імпортувати контакти",
@@ -5301,18 +5301,18 @@
       "oct": "жовт.",
       "nov": "лист.",
       "dec": "груд.",
-      "far": "Farvardin",
-      "ord": "Ordibehesht",
-      "kho": "Khordad",
-      "tir": "Tir",
-      "mor": "Mordad",
-      "sha": "Shahrivar",
-      "meh": "Mehr",
-      "aba": "Aban",
-      "aza": "Azar",
-      "dey": "Dey",
-      "bah": "Bahman",
-      "esf": "Esfand"
+      "far": "Фарвардін",
+      "ord": "Ордібегешт",
+      "kho": "Хордад",
+      "tir": "Тір",
+      "mor": "Мордад",
+      "sha": "Шахрівар",
+      "meh": "Мехр",
+      "aba": "Абан",
+      "aza": "Азар",
+      "dey": "Дей",
+      "bah": "Бахман",
+      "esf": "Есфанд"
     },
     "nav_open_menu": "Відкрити меню",
     "nav_hide_sidebar": "Сховати бічну панель",
@@ -5616,10 +5616,10 @@
     "duplicate": "дублікат",
     "duplicate_success": "Продубльовано успішно",
     "duplicate_error": "Не вдалося скопіювати",
-    "share": "Share",
-    "shared": "Shared",
-    "shared_with_me": "Shared with me",
-    "shared_by": "Shared by {name}",
+    "share": "Поділитися",
+    "shared": "Спільний доступ",
+    "shared_with_me": "Доступні мені",
+    "shared_by": "Поділився(-лася) {name}",
     "shared_files_from": "Файли від {name}",
     "create_file_success": "Файл створено",
     "create_file_error": "Не вдалося створити файл",
@@ -7048,7 +7048,7 @@
     "account_error": "Не вдалося виконати пошук у {account}",
     "recent_searches": "Останні запити",
     "recurring": "Повторювана",
-    "no_subject": "(no subject)",
+    "no_subject": "(без теми)",
     "empty_hint": "Шукайте пошту, контакти, події та файли в усіх облікових записах. Спробуйте from:, subject:, has:attachment, after:2026-01-01.",
     "flat_by_date": "Списком за датою",
     "grouped": "За групами",
